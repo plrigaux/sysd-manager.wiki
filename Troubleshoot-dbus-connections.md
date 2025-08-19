@@ -12,7 +12,7 @@ RUST_LOG="info" sysd-manager  --system --test unit_list
 
 dbus-send equivalent
 ```
-dbus-send --system --print-reply --dest=org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager.ListFiles
+dbus-send --system --print-reply --dest=org.freedesktop.systemd1 /org/freedesktop/systemd1 org.freedesktop.systemd1.Manager.ListUnits
 ```
 __3 Fetch the list of unit files on the user session bus
 ```
