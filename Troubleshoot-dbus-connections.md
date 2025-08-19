@@ -7,7 +7,7 @@ RUST_LOG="info"  sysd-manager  --user --test unit_list
 ```
 __2 Fetch the list of units on the system bus__
 ```
-__RUST_LOG="info" sysd-manager  --system --test unit_list__
+RUST_LOG="info" sysd-manager  --system --test unit_list
 ```
 
 dbus-send equivalent
