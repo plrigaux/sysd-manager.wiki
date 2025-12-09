@@ -1,4 +1,6 @@
-test
+This page is to explain the architecture of Sysd Manager.
+
+
 ```mermaid
 flowchart LR
 
@@ -9,9 +11,9 @@ C -->|Two| E[Result 2]
 ```
 ** Test
 ```mermaid
-graph TD;
-        A-->B;
-        A-->C;
-        B-->D;
-        C-->D;
+flowchart TD   
+    A[SysD Manager] <--> D{need privilege elevation}
+    D <--> |No| G(SystemManager)
+    D <--> |Yes| B[proxy]   
+    B <--> G 
 ```
