@@ -5,6 +5,8 @@ This page is to explain the architecture of Sysd Manager.
 ---
 config:
   layout: dagre
+  look: handDrawn
+  theme: neo-dark
 ---
 flowchart TB
     A["SysD Manager"] <--> D{"Need 
