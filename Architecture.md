@@ -11,3 +11,12 @@ flowchart TD
     B <--> G 
   
 ```
+# Why?
+
+Different hurdles have been encounter when developing __Sysd Manager__.
+
+- Different packaging
+  - AUR
+  - Flatpack
+  - Bash Install script
+- Message bus
