@@ -27,8 +27,8 @@ flowchart TB
 
 Different hurdles have been encounter when developing __Sysd Manager__.
 
-- Different packaging
+- Different packaging format with their specifications
   - AUR
-  - Flatpack
   - Bash Install script
-- Message bus
+  - Flatpack
+- SystemdManager Message Bus calls need elevation privilege
