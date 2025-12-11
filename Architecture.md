@@ -15,8 +15,8 @@ flowchart TB
     D <-- No --> SM("Systemd
     Manager")
     D <-- Yes --> B["SysD Proxy"]
-    B <--> SM & H["Polkit"]
-    SM <-.-> H
+    B <-->  H["Polkit"]
+    
 
     A@{ img: "https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/data/icons/hicolor/scalable/apps/io.github.plrigaux.sysd-manager.svg", h: 100, pos: "t", constraint: "on"}
      D:::Peach
