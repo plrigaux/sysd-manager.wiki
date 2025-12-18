@@ -1,7 +1,10 @@
-#How to add Flatpak permission to SysD Manager
+#How to add Flatpak permission to __SysD Manager__
+#Needed permissions
+* Home 
+* Eternal programs
 
 ## Flatseal
-
+You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed permissions.
 ## Command line
 
 If the application is installed for the user (not system-wide), use the --user flag to avoid requiring sudo:
@@ -14,12 +17,13 @@ flatpak override --user --talk-name=org.freedesktop.Flatpak --filesystem=~/.conf
 flatpak run --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
 
-To view the current permissions for an application, use:
+##Other useful commands
+To view the current permissions __SysD Manager__
 ```
 flatpak info --show-permissions io.github.plrigaux.sysd-manager
 ```
 
-To reset all permissions 
+To reset all __SysD Manager__ permissions 
 ```bash
 flatpak override --reset io.github.plrigaux.sysd-manager
 ```
