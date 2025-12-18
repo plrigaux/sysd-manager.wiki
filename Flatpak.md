@@ -2,7 +2,7 @@
 
 # Needed permissions
 * Home 
-* Eternal programs
+* External programs
 
 ## Flatseal
 You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed permissions.
