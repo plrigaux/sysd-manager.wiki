@@ -17,7 +17,7 @@ flatpak override --user --talk-name=org.freedesktop.Flatpak --filesystem=~/.conf
 flatpak run --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
 
-##Other useful commands
+## Other useful commands
 
 To view the current permissions __SysD Manager__
 ```
