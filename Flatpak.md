@@ -13,12 +13,12 @@ If the application is installed for the user (not system-wide), use the --user f
 flatpak override --user --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
 
-
 ```
 flatpak run --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
 
 ##Other useful commands
+
 To view the current permissions __SysD Manager__
 ```
 flatpak info --show-permissions io.github.plrigaux.sysd-manager
