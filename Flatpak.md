@@ -18,3 +18,8 @@ To view the current permissions for an application, use:
 ```
 flatpak info --show-permissions io.github.plrigaux.sysd-manager
 ```
+
+To reset all permissions 
+```bash
+flatpak override --reset io.github.plrigaux.sysd-manager
+```
