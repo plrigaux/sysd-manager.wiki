@@ -1,5 +1,6 @@
 #How to add Flatpak permission to __SysD Manager__
-#Needed permissions
+
+# Needed permissions
 * Home 
 * Eternal programs
 
