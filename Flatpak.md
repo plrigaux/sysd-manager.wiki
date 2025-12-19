@@ -43,9 +43,19 @@ You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to a
 
 If you don't want that the permissions persist, you can start __SysD Manager__ with the permissions as arguments
 ```
-flatpak run --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
+flatpak run --talk-name=org.freedesktop.Flatpak \
+--filesystem=~/.config/systemd \
+--filesystem=/run/user \
+--filesystem=/run/systemd io.github.plrigaux.sysd-manager
 ```
 
+You may want to create a shell alias:
+```
+alias sysd-manager ="flatpak run --talk-name=org.freedesktop.Flatpak \
+--filesystem=~/.config/systemd \
+--filesystem=/run/user \
+--filesystem=/run/systemd io.github.plrigaux.sysd-manager"
+```
 
 ## Other useful commands
 
