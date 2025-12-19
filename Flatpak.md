@@ -1,10 +1,13 @@
-#How to add Flatpak permission to __SysD Manager__
+# How to add Flatpak permission to __SysD Manager__
 
 # Needed permissions
+
+Here the list of needed permissions to fully use __SysD Manager__
+
 <table>
 <tr><th>Description <th>Rationale<th>Flatpack Permission
 <tr><td>
-  User Unit Search Path 
+  User Unit Path 
 <td>To be able to read file content
 
 
@@ -12,8 +15,8 @@ _Any path can be added path as needed_
 <td>--filesystem=~/.config/systemd
 
 
-<tr><td>
- External programs <td>Needed to save file or create directory with privilege elevation<td>--talk-name=org.freedesktop.Flatpak
+<tr><td>Runs COMMAND outside the sandbox
+  <td>Needed to save file or create directory with privilege elevation<td>--talk-name=org.freedesktop.Flatpak
 </table>
 
 # Adding needed permissions
