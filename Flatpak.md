@@ -30,7 +30,10 @@ To fully enjoy __SysD Manager__ packaged Flatpak, you can add the need permissio
 
 If the application is installed for the user (not system-wide), use the --user flag to avoid requiring sudo:
 ```
-flatpak override --user --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
+flatpak override --user --talk-name=org.freedesktop.Flatpak \
+--filesystem=~/.config/systemd \
+--filesystem=/run/user \
+--filesystem=/run/systemd io.github.plrigaux.sysd-manager
 ```
 
 ## 2 Flatseal
