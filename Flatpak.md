@@ -12,8 +12,10 @@ Here the list of needed permissions to fully use __SysD Manager__
 
 
 _Any path can be added path as needed_
-<td>--filesystem=~/.config/systemd
-
+<td>
+--filesystem=~/.config/systemd<br/>
+--filesystem=/run/user<br/>
+--filesystem=/run/systemd
 
 <tr><td>Runs COMMAND outside the sandbox
   <td>Needed to save file or create directory with privilege elevation<td>--talk-name=org.freedesktop.Flatpak
