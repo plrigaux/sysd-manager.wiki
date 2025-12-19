@@ -2,28 +2,42 @@
 
 # Needed permissions
 <table>
-<tr><th>Description <th>Permission
+<tr><th>Description <th>Rationale<th>Flatpack Permission
 <tr><td>
-  User Unit Search Path <td>--filesystem=~/.config/systemd
+  User Unit Search Path 
+<td>To be able to read file content
 
-_add the desired file path as needed_
+
+_Any path can be added path as needed_
+<td>--filesystem=~/.config/systemd
+
+
 <tr><td>
- External programs <td>--talk-name=org.freedesktop.Flatpak
+ External programs <td>Needed to save file or create directory with privilege elevation<td>--talk-name=org.freedesktop.Flatpak
 </table>
 
-## Flatseal
-You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed permissions.
+# Adding needed permissions
+To fully enjoy __SysD Manager__ packaged Flatpak, you can add the need permissions the following ways:
 
-## Command line
+
+
+## 1 Command line
 
 If the application is installed for the user (not system-wide), use the --user flag to avoid requiring sudo:
 ```
 flatpak override --user --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
-## Start the program with the permissions
+
+## 2 Flatseal
+You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed Flatpak permissions.
+
+## 3 Executable arguments
+
+If you don't want that the permissions persist, you can start __SysD Manager__ with the permissions as arguments
 ```
 flatpak run --talk-name=org.freedesktop.Flatpak --filesystem=~/.config/systemd io.github.plrigaux.sysd-manager
 ```
+
 
 ## Other useful commands
 
