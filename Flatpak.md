@@ -5,6 +5,8 @@
 <tr><th>Description <th>Permission
 <tr><td>
   User Unit Search Path <td>--filesystem=~/.config/systemd
+
+_add the desired file path as needed_
 <tr><td>
  External programs <td>--talk-name=org.freedesktop.Flatpak
 </table>
