@@ -1,1 +1,3 @@
-test
+# SysD Manager
+
+[Flatpak](Flatpak)
