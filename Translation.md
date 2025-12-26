@@ -40,7 +40,7 @@ To update all language keys, context and comments, use this command:
 cargo run -p transtools -- po --lang all
 ```
 
-_Specific language_
+__Specific language__
 
 Same as above, but for on language only. Also useful for adding a new translated language.
 ```
