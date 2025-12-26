@@ -32,33 +32,24 @@ _POT file serves as templates for creating new PO files._
 After changes in the source code it's needed to update a po languages file. The following command helps you to perform that.
 
 
-For a specific language 
-```
-cargo run -p transtools -- po --lang <LANG>
-```
+### Update all languages
 
-_Also useful for adding a new translated language_
+To update all language keys, context and comments, use this command:
 
-
-To update all languages
 ```
 cargo run -p transtools -- po --lang all
 ```
 
-#### Notes
+Specific language 
+
+Same as above, but for on language only. Also useful for adding a new translated language.
+```
+cargo run -p transtools -- po --lang <LANG>
+```
+
+## Notes
 
 - To add a new translated language, first add the new language code, respecting `ll` or `ll_LL` format, in the `./po/LINGUAS` files.
 - To test any translated languages, just set the environment variable like this: `export LANGUAGE=<language code>`
-
-## Generate Template
-
-To generate the language template.
-The xgettext program extracts translatable strings from given input files.
-
-```
-cargo run -p transtools -- xgettext
-```
-
-_Normally a translator don't have to use this command. Use it only after you created or removed new source files_
 
 
