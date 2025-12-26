@@ -6,7 +6,7 @@
 This page is to explain how to handle SysD Manager translations.
 
 ## Translation appraoch
-SysD Manager uses [gettext](https://en.wikipedia.org/wiki/Gettext) for its i18n and l10n. It has a the message-as-key approach which has it's pros and  cons.
+SysD Manager uses [gettext](https://en.wikipedia.org/wiki/Gettext) for its i18n and l10n. It has a the message-as-key approach which has its pros and cons.
 
 # Transtools
 
@@ -18,14 +18,14 @@ cargo run -p transtools -- -h
 ```
 ## Extract translation keys
 
-To extract translation keys form source code and generate a Portable Object Template (POT) file. This is needed **only** after code changes.
+To extract translation keys form source code and generate a Portable Object Template (POT) file. This command can be executed after any code changes.
+The command also generates the POTFILES file that contains the list of input files to look for to extract translatable strings.
 
 ```
 cargo run -p transtools -- extract
 ```
-The command also generates the POTFILES file that contains the list of input files to look for to extract translatable strings.
 
-_POT file serves as templates for creating new PO files._ 
+_The POT file serves as templates for creating new PO files._ 
 
 ## Generate missing po files or update them
 
@@ -40,7 +40,7 @@ To update all language keys, context and comments, use this command:
 cargo run -p transtools -- po --lang all
 ```
 
-Specific language 
+_Specific language_
 
 Same as above, but for on language only. Also useful for adding a new translated language.
 ```
