@@ -1,7 +1,7 @@
 Here how to translate sysd-manager
 
 
-### Developpers and Translator
+### Developers and Translator
 
 Some tools have been created to help with translation. The following shows the most important ones to help translators
 
