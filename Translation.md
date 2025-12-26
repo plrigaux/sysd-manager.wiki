@@ -51,5 +51,3 @@ cargo run -p transtools -- po --lang <LANG>
 
 - To add a new translated language, first add the new language code, respecting `ll` or `ll_LL` format, in the `./po/LINGUAS` files.
 - To test any translated languages, just set the environment variable like this: `export LANGUAGE=<language code>`
-
-
