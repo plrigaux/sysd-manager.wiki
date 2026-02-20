@@ -24,7 +24,10 @@ _Any path can be added path as needed_
 # Adding needed permissions
 To fully enjoy __SysD Manager__ packaged Flatpak, you can add the need permissions the following ways:
 
+- Command line
+- Flatseal
 
+*__Note__: After adding permissions you need to restart the application.*
 
 ## 1 Command line
 
