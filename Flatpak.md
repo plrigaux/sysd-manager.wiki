@@ -44,6 +44,8 @@ io.github.plrigaux.sysd-manager
 ## 2 Flatseal
 You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed Flatpak permissions.
 
+
+
 ## 3 Executable arguments
 
 If you don't want that the permissions persist, you can start __SysD Manager__ with the permissions as arguments
