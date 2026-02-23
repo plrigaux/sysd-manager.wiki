@@ -36,7 +36,9 @@ If the application is installed for the user (not system-wide), use the --user f
 flatpak override --user --talk-name=org.freedesktop.Flatpak \
 --filesystem=~/.config/systemd \
 --filesystem=/run/user \
---filesystem=/run/systemd io.github.plrigaux.sysd-manager
+--filesystem=/run/systemd \
+--filesystem=/var/log:ro \
+io.github.plrigaux.sysd-manager 
 ```
 
 ## 2 Flatseal
@@ -49,7 +51,8 @@ If you don't want that the permissions persist, you can start __SysD Manager__ w
 flatpak run --talk-name=org.freedesktop.Flatpak \
 --filesystem=~/.config/systemd \
 --filesystem=/run/user \
---filesystem=/run/systemd io.github.plrigaux.sysd-manager
+--filesystem=/run/systemd \ 
+--filesystem=/var/log:ro io.github.plrigaux.sysd-manager
 ```
 
 You may want to create a shell alias:
@@ -57,7 +60,8 @@ You may want to create a shell alias:
 alias sysd-manager ="flatpak run --talk-name=org.freedesktop.Flatpak \
 --filesystem=~/.config/systemd \
 --filesystem=/run/user \
---filesystem=/run/systemd io.github.plrigaux.sysd-manager"
+--filesystem=/run/systemd
+--filesystem=/var/log:ro io.github.plrigaux.sysd-manager"
 ```
 
 ## Other useful commands
