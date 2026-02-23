@@ -44,7 +44,15 @@ io.github.plrigaux.sysd-manager
 ## 2 Flatseal
 You can use [Flatseal](https://flathub.org/apps/com.github.tchx84.Flatseal) to add the needed Flatpak permissions.
 
-![Flatseal filesystem](images/Flatseal filesystem screen.png)
+### Filesystem
+
+<img src="https://raw.githubusercontent.com/wiki/plrigaux/sysd-manager/images/Flatseal%20filesystem%20screen.png" width="400px" alt="Flatseal filesystem"/>
+
+
+### Session bus
+
+<img src="https://raw.githubusercontent.com/wiki/plrigaux/sysd-manager/images/Flatseal%20Session%20bus%20screen.png" 
+width="400px" alt="Flatseal Session Bus"/>
 
 ## 3 Executable arguments
 
