@@ -1,15 +1,18 @@
-# How to see logs
+# Reading System Logs Without Root Access
 
-You may have noticed that you are not able to see system logs. By default, it requires root access because it can expose sensitive information collected from system services, kernel messages, user sessions, and background daemons. 
+You may have noticed that you cannot access system logs by default. This is intentional, systemd restricts access to protect sensitive information coming from system services, kernel messages, user sessions, and background daemons.
 
-To safeguard this data, systemd restricts access to the system journal. However, you don’t always need to have root privileges. Non-root users can read logs if they are part of either the **systemd-journal** or the **adm** group. 
+## Solution: Add your user to a privileged group
 
-You can add your user to this group with:
+Non-root users can read logs by joining either the **systemd-journal** or **adm** group. Choose one:
 
-```
+### Option 1: Using systemd-journal group (recommended)
+
+```bash
 sudo usermod -a -G systemd-journal $USER
 ```
-or 
-```
+### Option 2: Using adm group
+
+```bash
 sudo usermod -a -G adm $USER
 ```
