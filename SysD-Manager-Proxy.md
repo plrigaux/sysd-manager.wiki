@@ -47,7 +47,9 @@ Each operation is individually configurable through _Preferences_. Users can cho
 
 **Note** user session calls doesn't pass trough the **Proxy**. i.e. If the Unit is on the System bus, the operation (user congigured) goes trough the **Proxy**.
 
-## Why there is no proxy with Flatpak
+# F.A.Q.
+
+## Why there is no proxy with Flatpak?
 
 Because Flakpak can't run as root.
 
