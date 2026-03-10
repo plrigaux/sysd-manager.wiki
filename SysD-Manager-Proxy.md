@@ -21,7 +21,7 @@ The **Proxy** is systemd service running as root. It forwards Sysd Manager [B-Bu
 
 ## Architecture diagram and Flow
 
-_see_ Architecture
+_see_ [Architecture](Architecture)
 
 ## Polkit policies
 
