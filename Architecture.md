@@ -15,6 +15,7 @@ flowchart TB
     D <-- No --> SM("Systemd
     Manager")
     D <-- Yes --> B["SysD Proxy"]
+    B <--> SM
     B <-->  H["Polkit"]
     
 
