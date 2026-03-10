@@ -24,12 +24,4 @@ flowchart TB
     classDef Peach stroke-width:1px, stroke-dasharray:none, stroke:#FBB35A, fill:#FFEFDB, color:#8F632D
     style SM fill:#C8E6C9,color:#000000
 ```
-# Why?
-
-Different hurdles have been encounter when developing __Sysd Manager__.
-
-- Different packaging format with their specifications
-  - AUR
-  - Bash Install script
-  - Flatpack
-- SystemdManager Message Bus calls need elevation privilege
+# Flow
