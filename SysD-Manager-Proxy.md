@@ -5,7 +5,7 @@ SysD Manager uses a privileged proxy daemon to perform system-level operations t
 # Context
 
 The ```/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf``` file is a D-Bus policy configuration file used by systemd, the system and service manager for Linux.  It defines access permissions for the org.freedesktop.systemd1 D-Bus interface, which is central to controlling and monitoring systemd-managed units, jobs, and system state. 
-
+<!--
 ## Key Features:
 **Root Access:** The root user is granted full access, including the ability to own the bus name and perform all operations. 
 
@@ -13,7 +13,7 @@ The ```/usr/share/dbus-1/system.d/org.freedesktop.systemd1.conf``` file is a D-B
 GetUnit, ListUnits, ListJobs, GetUnitFileState, GetDefaultTarget, and others.
 
 **Controlled Modifications:** Certain actions like StartUnit, StopUnit, EnableUnitFiles, or SetDefaultTarget are restricted and typically require polkit authorization.
-
+-->
 
 # How the Proxy works
 
