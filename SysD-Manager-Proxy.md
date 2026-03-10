@@ -1,7 +1,6 @@
 # Why
 
-SysD Manager uses a privileged proxy daemon to perform system-level operations that require root access. Because the SysD 
-Manager, as a GTK4 GUI can't run directly as root.
+SysD Manager uses a privileged proxy daemon to perform system-level operations that require root access. Because the SysD Manager, as a GTK4 GUI can't run directly as root.
 
 # Context
 
