@@ -1,6 +1,6 @@
 # Why
 
-SysD Manager has made the choice to use a **Proxy** to get full access to the systemd service manager.
+SysD Manager uses a privileged proxy daemon to perform system-level operations that require root access.
 
 # Context
 
@@ -16,3 +16,27 @@ GetUnit, ListUnits, ListJobs, GetUnitFileState, GetDefaultTarget, and others.
 
 
 # How the Proxy works
+
+  - Architecture diagram or flow description (GUI → proxy → systemd)
+  - Proxy runs as root system service
+  - Polkit authorization check on every call
+  - auth_admin_keep: user prompted once per session
+
+## What operations go through the proxy
+  The ProxySwitcher shows that each operation is individually configurable. Users can choose per-operation whether to use the **Proxy** or fall back to default direct Polkit calls. 
+
+**D-Bus Methods**
+- start 
+- stop 
+- restart
+- clean 
+- freeze
+- thaw
+- enable-unit-file
+- disable-unit-file
+- reload-daemon
+- create-drop-in
+
+**File action**
+- save-file
+- revert-unit-file
