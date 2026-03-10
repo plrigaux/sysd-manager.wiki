@@ -1,6 +1,7 @@
 # Why
 
-SysD Manager uses a privileged proxy daemon to perform system-level operations that require root access.
+SysD Manager uses a privileged proxy daemon to perform system-level operations that require root access. Because the SysD 
+Manager, as a GTK4 GUI can't run directly as root.
 
 # Context
 
@@ -40,3 +41,7 @@ GetUnit, ListUnits, ListJobs, GetUnitFileState, GetDefaultTarget, and others.
 **File action**
 - save-file
 - revert-unit-file
+
+## Why there is no proxy with Flatpak
+
+Because Flakpak can't run as root.
