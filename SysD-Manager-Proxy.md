@@ -17,7 +17,7 @@ GetUnit, ListUnits, ListJobs, GetUnitFileState, GetDefaultTarget, and others.
 
 # How the Proxy works
 
-The **Proxy** is systemd service running as root on the system bus. It forwards Sysd Manager [B-Bus calls](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html) to systemd.
+The **Proxy** is systemd service running as root on the system bus. It forwards Sysd Manager [D-Bus methods](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html) to systemd.
 
 ## Architecture diagram and Flow
 
@@ -27,21 +27,42 @@ _see_ [Architecture](Architecture)
 
 The first **Proxy** call raise a polkit identification window. Subsequent calls does't require authentication.
 
+## Polkit Authentication
+
+The first privileged operation triggers a polkit authentication dialog requesting the administrator password. The polkit policy uses auth_admin_keep, so subsequent operations in the same session are authorised automatically without prompting again.
+
+The policy file is installed at /usr/share/polkit-1/actions/io.github.plrigaux.SysDManager.policy.
+
+## Proxy Lifecycle
+
+The proxy runs as a systemd service. You can inspect it **Sysd Manager** or with standard systemd tooling:
+```
+  systemctl status sysd-manager-proxy
+```
+```
+  journalctl -u sysd-manager-proxy
+```
+
 ## What operations go through the proxy
 
 Each operation is individually configurable through _Preferences_. Users can choose per-operation whether to use the **Proxy** or fall back to default calls as configured by the local environment (D-Bus policy configuration, Polkit policies). 
 
-**D-Bus Methods**
-- start 
-- stop 
-- restart
-- clean 
-- freeze
-- thaw
-- enable-unit-file
-- disable-unit-file
-- reload-daemon
-- create-drop-in
+
+**D-Bus methods exposed by the proxy:**
+
+  |            Method             |                Description                 |
+  |-------------------------------|--------------------------------------------|
+  | start_unit                    | Start a system unit                        |
+  | stop_unit                     | Stop a system unit                         |
+  | restart_unit                  | Restart a system unit                      |
+  | clean_unit                    | Clean a unit's runtime/cache/logs          |
+  | freeze_unit                   | Freeze a unit's processes                  |
+  | thaw_unit                     | Thaw a frozen unit                         |
+  | enable_unit_files_with_flags  | Enable unit file(s)                        |
+  | disable_unit_files_with_flags | Disable unit file(s)                       |
+  | revert_unit_files             | Revert unit file(s) to vendor defaults     |
+  | reload                        | Reload the systemd daemon                  |
+   
 
 **File action**
 - save-file
@@ -53,7 +74,7 @@ Each operation is individually configurable through _Preferences_. Users can cho
 
 **Q: Why there is no proxy with Flatpak?**
 
-Because Flakpak can't run as root.
+Flatpak's sandbox cannot launch processes as root.
 
 **Q: Is the **Proxy** is safe and secure?**
 
@@ -63,6 +84,6 @@ No
 
 For many reasons:
 
-- As [GNU General Public License v3.0](https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/LICENSE) it offers no warranties
+- As a [GNU General Public License v3.0](https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/LICENSE) it offers no warranties
 - As a program running as root, it increase the attract surface
 - It accesses with read and write permission local files at root level
