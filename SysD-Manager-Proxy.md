@@ -17,13 +17,15 @@ GetUnit, ListUnits, ListJobs, GetUnitFileState, GetDefaultTarget, and others.
 
 # How the Proxy works
 
-The **Proxy** is systemd service running as root. It forwards Sysd Manager [B-Bus calls](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html) to systemd.
+The **Proxy** is systemd service running as root on the system bus. It forwards Sysd Manager [B-Bus calls](https://www.freedesktop.org/software/systemd/man/latest/org.freedesktop.systemd1.html) to systemd.
 
 ## Architecture diagram and Flow
 
 _see_ [Architecture](Architecture)
 
 ## Polkit policies
+
+The first **Proxy** call raise a polkit identification window. Subsequent calls does't require authentication.
 
 ## What operations go through the proxy
 
@@ -47,9 +49,20 @@ Each operation is individually configurable through _Preferences_. Users can cho
 
 **Note** user session calls doesn't pass trough the **Proxy**. i.e. If the Unit is on the System bus, the operation (user congigured) goes trough the **Proxy**.
 
-# F.A.Q.
+#  Frequently Asked Questions (FAQ)
 
-## Why there is no proxy with Flatpak?
+**Q: Why there is no proxy with Flatpak?**
 
 Because Flakpak can't run as root.
 
+**Q: Is the **Proxy** is safe and secure?**
+
+No
+
+**Q: Why the **Proxy** isn't safe and secure?**
+
+For many reasons:
+
+- As [GNU General Public License v3.0](https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/LICENSE) it offers no warranties
+- As a program running as root, it increase the attract surface
+- It accesses with read and write permission local files at root level
