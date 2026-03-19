@@ -35,13 +35,23 @@ The policy file is installed at /usr/share/polkit-1/actions/io.github.plrigaux.S
 
 ## Proxy Lifecycle
 
-The proxy runs as a systemd service. You can inspect it **Sysd Manager** or with standard systemd tooling:
+The proxy runs as a systemd service. You can inspect it with **Sysd Manager** or with standard systemd tooling:
 ```
   systemctl status sysd-manager-proxy
 ```
 ```
   journalctl -u sysd-manager-proxy
 ```
+The **Proxy** starts : 
+ - Manually
+ - At **SysD Manager** startup
+ - At requested calls
+
+The **Proxy** stops : 
+ - Manually
+ - At **SysD Manager** closing
+ - When **Sysd Manager** is not more detected (_Not implemented yet_)
+
 
 ## What operations go through the proxy
 
@@ -68,7 +78,7 @@ Each operation is individually configurable through _Preferences_. Users can cho
 - save-file
 - revert-unit-file
 
-**Note** user session calls doesn't pass trough the **Proxy**. i.e. If the Unit is on the System bus, the operation (user congigured) goes trough the **Proxy**.
+**Note** user session calls doesn't pass trough the **Proxy**. i.e. If the Unit is on the System bus, the operation (user configured) goes trough the **Proxy**.
 
 #  Frequently Asked Questions (FAQ)
 
@@ -87,3 +97,14 @@ For many reasons:
 - As a [GNU General Public License v3.0](https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/LICENSE) it offers no warranties
 - As a program running as root, it increase the attract surface
 - It accesses with read and write permission local files at root level
+
+**Q: What are the mitigation strategies to make the **Proxy** more secure?**
+
+- The **Proxy** can only be started on demand (when it is needed)
+- The save file path are constrained to default path, namely :
+  - /usr/lib/systemd/system
+  - /etc/systemd/system/
+  - /run/systemd/system
+- The **Proxy** can be closed automatically when **SysD Manager** closing
+- The **Proxy** close automatically when it lost connection with **SysD Manager** (Not yet implemented)
+
