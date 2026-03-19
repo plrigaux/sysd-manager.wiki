@@ -95,7 +95,7 @@ No
 For many reasons:
 
 - As a [GNU General Public License v3.0](https://raw.githubusercontent.com/plrigaux/sysd-manager/refs/heads/main/LICENSE) it offers no warranties
-- As a program running as root, it increase the attract surface
+- As a program running as root, it increases the attract surface
 - It accesses with read and write permission local files at root level
 
 **Q: What are the mitigation strategies to make the **Proxy** more secure?**
@@ -107,4 +107,4 @@ For many reasons:
   - /run/systemd/system
 - The **Proxy** can be closed automatically when **SysD Manager** closing
 - The **Proxy** close automatically when it lost connection with **SysD Manager** (Not yet implemented)
-
+- It requires a polkit authentification
