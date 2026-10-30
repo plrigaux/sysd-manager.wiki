@@ -1,4 +1,4 @@
-This page is regarding different issues that be fixed by some interventions
+This page is regarding different issues that be fixed by some interventions.
 
 # D-bus connections issue
 
